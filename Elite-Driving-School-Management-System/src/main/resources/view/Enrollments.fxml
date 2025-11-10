@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700" prefWidth="1060" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #000000, #00008B);" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.controller.EnrollmentsController">
+
+    <!-- Title -->
+    <Label layoutX="20" layoutY="10" text="ENROLLMENT MANAGEMENT" textFill="WHITE">
+        <font>
+            <Font name="System Bold" size="27" />
+        </font>
+    </Label>
+
+    <!-- Form Section -->
+    <VBox layoutX="20" layoutY="80" prefHeight="305.0" prefWidth="264.0" spacing="15.0">
+
+        <!-- Enrollment ID -->
+        <HBox spacing="10">
+            <Label style="-fx-font-weight: bold;" text="Enrollment ID:" textFill="white" />
+            <Label fx:id="lblEnrollId" text="E001" textFill="yellow" />
+        </HBox>
+
+        <!-- Date -->
+        <HBox spacing="10">
+            <Label prefHeight="18.0" prefWidth="69.0" style="-fx-font-weight: bold;" text="Date:" textFill="white" />
+            <DatePicker fx:id="dpDate" promptText="Select Date" />
+        </HBox>
+
+        <!-- Fee -->
+        <HBox spacing="10">
+            <Label prefHeight="18.0" prefWidth="125.0" style="-fx-font-weight: bold;" text="Fee:" textFill="white" />
+            <TextField fx:id="txtFee" prefHeight="26.0" prefWidth="226.0" promptText="Enter Fee" />
+        </HBox>
+
+        <!-- Student -->
+        <HBox spacing="10">
+            <Label prefHeight="18.0" prefWidth="186.0" style="-fx-font-weight: bold;" text="Student:" textFill="white" />
+            <ComboBox fx:id="cmbStudentId" prefHeight="26.0" prefWidth="195.0" promptText="Select Student" />
+        </HBox>
+
+        <!-- Course -->
+        <HBox spacing="10">
+            <Label prefHeight="18.0" prefWidth="189.0" style="-fx-font-weight: bold;" text="Course:            " textFill="white" />
+            <ComboBox fx:id="cmbCourseId" prefHeight="26.0" prefWidth="203.0" promptText="Select Course" />
+        </HBox>
+
+        <!-- Payment Method -->
+        <HBox spacing="10">
+            <Label prefHeight="18.0" prefWidth="171.0" style="-fx-font-weight: bold;" text="Payment Method:" textFill="white" />
+            <ComboBox fx:id="cmbMethod" prefHeight="26.0" prefWidth="187.0" promptText="Select Method" />
+        </HBox>
+
+        <!-- Payment Status -->
+        <HBox spacing="10">
+            <Label style="-fx-font-weight: bold;" text="Payment Status:" textFill="white" />
+            <ComboBox fx:id="cmbStatus" prefHeight="26.0" prefWidth="146.0" promptText="Select Status" />
+        </HBox>
+
+        <!-- Buttons -->
+        <HBox spacing="10">
+            <Button fx:id="btnAdd" onAction="#btnAddOnAction" prefHeight="26.0" prefWidth="52.0" style="-fx-background-color: #16610E; -fx-text-fill: white;" text="Add" />
+            <Button fx:id="btnUpdate" onAction="#btnUpdateOnAction" prefHeight="26.0" prefWidth="68.0" style="-fx-background-color: #0118D8; -fx-text-fill: white;" text="Update" />
+            <Button fx:id="btnDelete" onAction="#btnDeleteOnAction" style="-fx-background-color: #CB0404; -fx-text-fill: white;" text="Delete" />
+            <Button fx:id="btnClear" onAction="#btnClearOnAction" prefHeight="26.0" prefWidth="54.0" style="-fx-background-color: #FFC900; -fx-text-fill: white;" text="Clear" />
+        </HBox>
+    </VBox>
+
+    <!-- Table Section -->
+    <TableView fx:id="tblEnrollments" layoutX="295.0" layoutY="80.0" onMouseClicked="#tblOnMouseClick" prefHeight="580" prefWidth="757.0">
+        <columns>
+            <TableColumn fx:id="colEnrollId" prefWidth="107.0" text="Enrollment ID" />
+            <TableColumn fx:id="colDate" prefWidth="92.0" text="Date" />
+            <TableColumn fx:id="colFee" prefWidth="90.0" text="Fee" />
+            <TableColumn fx:id="colStudentId" prefWidth="101.0" text="Student ID" />
+            <TableColumn fx:id="colCourseId" prefWidth="105.0" text="Course ID" />
+            <TableColumn fx:id="colMethod" prefWidth="121.0" text="Payment Method" />
+            <TableColumn fx:id="colStatus" prefWidth="149.0" text="Payment Status" />
+        </columns>
+    </TableView>
+
+</AnchorPane>

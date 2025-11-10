@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700" prefWidth="1060" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #000000, #00008B);" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.controller.PaymentController">
+
+    <!-- Title -->
+    <Label layoutX="20" layoutY="10" text="PAYMENT MANAGEMENT" textFill="WHITE">
+        <font>
+            <Font name="System Bold" size="27" />
+        </font>
+    </Label>
+
+    <!-- Payment Details Form (Left-Right Layout) -->
+    <GridPane hgap="20" layoutX="20" layoutY="60" vgap="12">
+
+        <!-- Left Column -->
+        <Label style="-fx-font-weight: bold;" text="Payment ID:" textFill="white" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Label fx:id="lblPaymentId" text="P001" textFill="yellow" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label style="-fx-font-weight: bold;" text="Enroll ID:" textFill="white" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtEnrollId" promptText="Enter Enroll ID" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Button fx:id="btnSearch" onAction="#btnSearchOnAction" style="-fx-background-color: #16610E; -fx-text-fill: white;" text="Search" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+        <Label style="-fx-font-weight: bold;" text="Student ID:" textFill="white" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <Label fx:id="lblStudentId" text="S001" textFill="yellow" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label style="-fx-font-weight: bold;" text="Course ID:" textFill="white" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <Label fx:id="lblCourseId" text="C001" textFill="yellow" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label style="-fx-font-weight: bold;" text="Course Fee:" textFill="white" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <Label fx:id="lblCourseFee" text="0.00" textFill="yellow" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <!-- Right Column -->
+        <Label style="-fx-font-weight: bold;" text="Paid Amount:" textFill="white" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+        <Label fx:id="lblPaidAmount" text="0.00" textFill="yellow" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+
+        <Label style="-fx-font-weight: bold;" text="Pending Amount:" textFill="white" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+        <Label fx:id="lblPendingAmount" text="0.00" textFill="yellow" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+
+        <Label style="-fx-font-weight: bold;" text="Status:" textFill="white" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+        <Label fx:id="lblStatus" text="PENDING" textFill="yellow" GridPane.columnIndex="4" GridPane.rowIndex="2" />
+
+        <Label style="-fx-font-weight: bold;" text="Method:" textFill="white" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+        <ComboBox fx:id="cmbMethod" prefHeight="26.0" prefWidth="141.0" promptText="Select Method" GridPane.columnIndex="4" GridPane.rowIndex="3" />
+
+        <Label style="-fx-font-weight: bold;" text="Payment Status:" textFill="white" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+        <ComboBox fx:id="cmbPayStatus" prefHeight="26.0" prefWidth="138.0" promptText="Select Status" GridPane.columnIndex="4" GridPane.rowIndex="4" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+
+    </GridPane>
+
+    <!-- Table Section -->
+    <TableView fx:id="tblPayments" layoutX="20.0" layoutY="307.0" onMouseClicked="#tblOnMouseClick" prefHeight="393.0" prefWidth="1020.0">
+        <columns>
+            <TableColumn fx:id="colPaymentId" prefWidth="110.0" text="Payment ID" />
+            <TableColumn fx:id="colEnrollId" prefWidth="110.0" text="Enroll ID" />
+            <TableColumn fx:id="colStudentId" prefWidth="110.0" text="Student ID" />
+            <TableColumn fx:id="colCourseId" prefWidth="110.0" text="Course ID" />
+            <TableColumn fx:id="colCourseFee" prefWidth="110.0" text="Course Fee" />
+            <TableColumn fx:id="colPaid" prefWidth="110.0" text="Paid" />
+            <TableColumn fx:id="colPending" prefWidth="110.0" text="Pending" />
+            <TableColumn fx:id="colStatus" prefWidth="110.0" text="Status" />
+            <TableColumn fx:id="colMethod" prefWidth="139.0" text="Method" />
+        </columns>
+    </TableView>
+
+    <!-- Action Buttons -->
+    <HBox layoutX="50.0" layoutY="253.0" prefHeight="38.0" prefWidth="509.0" spacing="20.0">
+        <Button fx:id="btnAdd" defaultButton="true" onAction="#btnAddPaymentOnAction" prefHeight="40.0" prefWidth="80.0" style="-fx-background-color: #16610E; -fx-text-fill: white;" text="Add">
+         <font>
+            <Font size="16.0" />
+         </font></Button>
+        <Button fx:id="btnUpdate" defaultButton="true" onAction="#btnUpdateOnAction" prefHeight="42.0" prefWidth="80.0" style="-fx-background-color: #0118D8; -fx-text-fill: white;" text="Update">
+         <font>
+            <Font size="16.0" />
+         </font></Button>
+        <Button fx:id="btnDelete" defaultButton="true" onAction="#btnDeleteOnAction" prefHeight="38.0" prefWidth="80.0" style="-fx-background-color: #CB0404; -fx-text-fill: white;" text="Delete">
+         <font>
+            <Font size="16.0" />
+         </font></Button>
+        <Button fx:id="btnClear" defaultButton="true" onAction="#btnClearOnAction" prefHeight="43.0" prefWidth="80.0" style="-fx-background-color: #FFC900; -fx-text-fill: white;" text="Clear">
+         <font>
+            <Font size="16.0" />
+         </font></Button>
+    </HBox>
+
+</AnchorPane>

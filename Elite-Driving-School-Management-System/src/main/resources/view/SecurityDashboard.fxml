@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700" prefWidth="1360.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.controller.UserDashboardController">
+
+    <!-- 1. Dashboard Buttons (Sidebar) -->
+    <AnchorPane fx:id="dashboardButtonsPane" prefHeight="700" prefWidth="301.0" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #000000, #00008B);">
+        <VBox layoutX="-3.0" layoutY="147.0" prefHeight="342.0" prefWidth="301.0">
+            <children>
+                <Button fx:id="btnHome" mnemonicParsing="false" onAction="#btnGoToHomePageOnAction" prefHeight="55.0" prefWidth="301.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 4px;" text="Home" textFill="WHITE">
+                    <font>
+                        <Font size="21.0" />
+                    </font>
+                </Button>
+                <Button fx:id="btnStudents" mnemonicParsing="false" onAction="#btnGoToStudentsPageOnAction" prefHeight="55.0" prefWidth="301.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 4px;" text="Students" textFill="WHITE">
+                    <font>
+                        <Font size="21.0" />
+                    </font>
+                </Button>
+                <Button fx:id="btnLessons" mnemonicParsing="false" onAction="#btnGoToLessonsOnAction" prefHeight="55.0" prefWidth="301.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 4px;" text="Lessons" textFill="WHITE">
+                    <font>
+                        <Font size="21.0" />
+                    </font>
+                </Button>
+            <Button fx:id="btnStudents1" mnemonicParsing="false" onAction="#btnGoToStudentsPageOnAction" prefHeight="55.0" prefWidth="301.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 4px;" text="Enrollments" textFill="WHITE">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnStudents2" mnemonicParsing="false" onAction="#btnGoToStudentsPageOnAction" prefHeight="55.0" prefWidth="301.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 4px;" text="Payments" textFill="WHITE">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Button>
+                <Button fx:id="btnSettings" mnemonicParsing="false" onAction="#btnGoToSettingsOnAction" prefHeight="55.0" prefWidth="301.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 0 0 4px;" text="User" textFill="WHITE">
+                    <font>
+                        <Font size="21.0" />
+                    </font>
+                </Button>
+            </children>
+        </VBox>
+        <Label layoutX="61.0" layoutY="24.0" prefHeight="91.0" prefWidth="214.0" text="Elite Driving School" textFill="WHITE" wrapText="true">
+            <font>
+                <Font name="System Bold" size="25.0" />
+            </font>
+        </Label>
+        <Button fx:id="btnLogout" layoutX="76.0" layoutY="554.0" mnemonicParsing="false" onAction="#btnGoToLogOutOnAction" prefHeight="55.0" prefWidth="144.0" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-width: 3px; -fx-border-radius: 20px;" text="Logout" textFill="WHITE">
+            <font>
+                <Font size="21.0" />
+            </font>
+        </Button>
+
+    </AnchorPane>
+
+    <!-- 2. Top Bar -->
+    <AnchorPane fx:id="topBarPane" layoutX="297.0" layoutY="0" prefHeight="50" prefWidth="1069.0" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #000000, #00008B);">
+        <Label layoutX="20" layoutY="10" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="User Dashboard" />
+        <Label layoutX="940.0" layoutY="10.0" prefHeight="25.0" prefWidth="116.0" style="-fx-text-fill: white; -fx-font-size: 14px;" text="Welcome, User" />
+    </AnchorPane>
+
+    <!-- 3. Home Page Content with Background Image -->
+    <AnchorPane fx:id="ancPage" layoutX="298.0" layoutY="49.0" prefHeight="651.0" prefWidth="1066.0" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #000000, #00008B); -fx-background-size: cover; -fx-background-position: center center;" />
+
+</AnchorPane>
